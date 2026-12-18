@@ -70,7 +70,7 @@ class Evaluator:
         """Return a dummy prediction of correct shape."""
         task = self.info["task"]
         if task == "multi-class" or task == "ordinal-regression":
-            num_classes = self.labels.max()
+            num_classes = len(self.info["label"])
             dummy = np.random.rand(self.labels.shape[0], num_classes)
             dummy = dummy / dummy.sum(axis=-1, keepdims=True)
         else:
