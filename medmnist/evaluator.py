@@ -173,10 +173,9 @@ def getACC(y_true, y_score, task, threshold=0.5):
     :param task: the task of current dataset
     :param threshold: the threshold for multilabel and binary-class tasks
     """
-    y_true = y_true.squeeze()
-    y_score = y_score.squeeze()
-
     if task == "multi-label, binary-class":
+        y_true = y_true.reshape(len(y_true), -1)
+        y_score = y_score.reshape(len(y_score), -1)
         y_pre = y_score > threshold
         acc = 0
         for label in range(y_true.shape[1]):
@@ -188,9 +187,9 @@ def getACC(y_true, y_score, task, threshold=0.5):
             y_score = y_score[:, -1]
         else:
             assert y_score.ndim == 1
-        ret = accuracy_score(y_true, y_score > threshold)
+        ret = accuracy_score(y_true.reshape(-1), y_score > threshold)
     else:
-        ret = accuracy_score(y_true, np.argmax(y_score, axis=-1))
+        ret = accuracy_score(y_true.reshape(-1), np.argmax(y_score, axis=-1))
 
     return ret
 
