@@ -203,29 +203,15 @@ def save_results(y_true, y_score, outputpath):
 
     """
 
-    warnings.DeprecationWarning(
-        "Only kept for backward compatiblility."
-        + "Please use `Evaluator` API instead. "
+    warnings.warn(
+        "Please use the Evaluator API instead.",
+        DeprecationWarning,
+        stacklevel=2,
     )
-    idx = []
-
-    idx.append("id")
-
+    columns = {"id": np.arange(y_score.shape[0])}
     for i in range(y_true.shape[1]):
-        idx.append("true_%s" % (i))
+        columns[f"true_{i}"] = y_true[:, i]
     for i in range(y_score.shape[1]):
-        idx.append("score_%s" % (i))
-
-    df = pd.DataFrame(columns=idx)
-    for id in range(y_score.shape[0]):
-        dic = {}
-        dic["id"] = id
-        for i in range(y_true.shape[1]):
-            dic["true_%s" % (i)] = y_true[id][i]
-        for i in range(y_score.shape[1]):
-            dic["score_%s" % (i)] = y_score[id][i]
-
-        df_insert = pd.DataFrame(dic, index=[0])
-        df = df.append(df_insert, ignore_index=True)
-
+        columns[f"score_{i}"] = y_score[:, i]
+    df = pd.DataFrame(columns)
     df.to_csv(outputpath, sep=",", index=False, header=True, encoding="utf_8_sig")
