@@ -91,6 +91,7 @@ def load_frames(arr):
 
 
 def save_frames_as_gif(frames, path, duration=200):
+    path = os.fspath(path)
     assert path.endswith(".gif")
     frames[0].save(path, save_all=True, append_images=frames[1:],
                    duration=duration, loop=0)
