@@ -143,6 +143,10 @@ def getAUC(y_true, y_score, task):
     y_score = y_score.squeeze()
 
     if task == "multi-label, binary-class":
+        if y_score.ndim == 1:
+            y_score = y_score[:, None]
+        if y_true.ndim == 1:
+            y_true = y_true[:, None]
         auc = 0
         for i in range(y_score.shape[1]):
             label_auc = roc_auc_score(y_true[:, i], y_score[:, i])
