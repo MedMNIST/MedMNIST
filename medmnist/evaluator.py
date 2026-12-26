@@ -124,7 +124,10 @@ class Evaluator:
         evaluator = cls(flag, split, size=size)
 
         df = pd.read_csv(path, index_col=0, header=None)
-        y_score = df.sort_index().values
+        df = df.sort_index()
+        if not df.index.equals(pd.RangeIndex(len(df))):
+            raise ValueError("Prediction IDs must cover 0 to N-1 exactly once")
+        y_score = df.values
 
         metrics = evaluator.evaluate(y_score, folder, run)
         print(metrics)
