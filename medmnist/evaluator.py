@@ -119,7 +119,7 @@ class Evaluator:
 
         if run is None:
             assert "@" in filename
-            run = filename.split("@")[-1].split(".")[0]
+            run = os.path.splitext(filename)[0].rsplit("@", 1)[-1]
 
         evaluator = cls(flag, split, size=size)
 
